@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ORBITA Pro Controller</title>
+    <link rel="stylesheet" href="orbita-pro.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Bar -->
+        <header class="header-bar">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">ORBITA PRO</span>
+            </div>
+            <div class="connection-panel">
+                <div class="status-indicator">
+                    <span id="statusDot" class="status-dot"></span>
+                    <span id="statusText">Disconnected</span>
+                </div>
+                <button id="connectBtn" class="connect-btn">Connect</button>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Left Panel - Orbita Visualizer -->
+            <div class="left-panel">
+                <div class="orbita-visualizer">
+                    <canvas id="visualizer" width="400" height="400"></canvas>
+                    <div class="orbita-disc" id="orbitaDisc">
+                        <div class="track track-4" data-track="4">
+                            <div class="track-label">T</div>
+                        </div>
+                        <div class="track track-3" data-track="3">
+                            <div class="track-label">I</div>
+                        </div>
+                        <div class="track track-2" data-track="2">
+                            <div class="track-label">B</div>
+                        </div>
+                        <div class="track track-1" data-track="1">
+                            <div class="track-label">R</div>
+                        </div>
+                        <div class="center-motor">
+                            <button id="motorBtn" class="motor-btn">
+                                <div class="motor-icon">⚙️</div>
+                                <div class="motor-status">OFF</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Motor Speed Control -->
+                <div class="motor-control">
+                    <label>Motor Speed</label>
+                    <input type="range" id="motorSpeed" min="0" max="127" value="64" class="pro-slider">
+                    <span id="speedValue">64</span>
+                </div>
+            </div>
+
+            <!-- Right Panel - Synth Controls -->
+            <div class="right-panel">
+                <!-- Tab Navigation -->
+                <div class="tabs">
+                    <button class="tab active" data-tab="synth">Synthesizer</button>
+                    <button class="tab" data-tab="effects">Effects</button>
+                    <button class="tab" data-tab="mapping">Mapping</button>
+                    <button class="tab" data-tab="sequencer">Sequencer</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Synth Tab -->
+                    <div id="synth-tab" class="tab-panel active">
+                        <div class="control-section">
+                            <h3>Oscillator</h3>
+                            <div class="control-grid">
+                                <div class="control">
+                                    <label>Type</label>
+                                    <select id="oscType">
+                                        <option value="sine">Sine</option>
+                                        <option value="square">Square</option>
+                                        <option value="sawtooth">Sawtooth</option>
+                                        <option value="triangle">Triangle</option>
+                                    </select>
+                                </div>
+                                <div class="control">
+                                    <label>Detune</label>
+                                    <input type="range" id="detune" min="-100" max="100" value="0" class="pro-slider">
+                                    <span class="value">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>ADSR Envelope</h3>
+                            <div class="control-grid">
+                                <div class="control">
+                                    <label>Attack</label>
+                                    <input type="range" id="attack" min="0" max="100" value="1" class="pro-slider">
+                                    <span class="value">0.01s</span>
+                                </div>
+                                <div class="control">
+                                    <label>Decay</label>
+                                    <input type="range" id="decay" min="0" max="100" value="20" class="pro-slider">
+                                    <span class="value">0.2s</span>
+                                </div>
+                                <div class="control">
+                                    <label>Sustain</label>
+                                    <input type="range" id="sustain" min="0" max="100" value="40" class="pro-slider">
+                                    <span class="value">40%</span>
+                                </div>
+                                <div class="control">
+                                    <label>Release</label>
+                                    <input type="range" id="release" min="0" max="100" value="50" class="pro-slider">
+                                    <span class="value">0.5s</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Filter</h3>
+                            <div class="control-grid">
+                                <div class="control">
+                                    <label>Type</label>
+                                    <select id="filterType">
+                                        <option value="lowpass">Low Pass</option>
+                                        <option value="highpass">High Pass</option>
+                                        <option value="bandpass">Band Pass</option>
+                                        <option value="notch">Notch</option>
+                                    </select>
+                                </div>
+                                <div class="control">
+                                    <label>Cutoff</label>
+                                    <input type="range" id="filterCutoff" min="20" max="20000" value="2000" class="pro-slider">
+                                    <span class="value">2000Hz</span>
+                                </div>
+                                <div class="control">
+                                    <label>Resonance</label>
+                                    <input type="range" id="filterQ" min="0" max="30" value="1" class="pro-slider">
+                                    <span class="value">1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Effects Tab -->
+                    <div id="effects-tab" class="tab-panel">
+                        <div class="control-section">
+                            <h3>Reverb</h3>
+                            <div class="control-grid">
+                                <div class="control">
+                                    <label>Wet</label>
+                                    <input type="range" id="reverbWet" min="0" max="100" value="20" class="pro-slider">
+                                    <span class="value">20%</span>
+                                </div>
+                                <div class="control">
+                                    <label>Room Size</label>
+                                    <input type="range" id="reverbSize" min="0" max="100" value="50" class="pro-slider">
+                                    <span class="value">50%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Delay</h3>
+                            <div class="control-grid">
+                                <div class="control">
+                                    <label>Time</label>
+                                    <input type="range" id="delayTime" min="0" max="100" value="25" class="pro-slider">
+                                    <span class="value">250ms</span>
+                                </div>
+                                <div class="control">
+                                    <label>Feedback</label>
+                                    <input type="range" id="delayFeedback" min="0" max="95" value="30" class="pro-slider">
+                                    <span class="value">30%</span>
+                                </div>
+                                <div class="control">
+                                    <label>Mix</label>
+                                    <input type="range" id="delayMix" min="0" max="100" value="25" class="pro-slider">
+                                    <span class="value">25%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Distortion</h3>
+                            <div class="control-grid">
+                                <div class="control">
+                                    <label>Amount</label>
+                                    <input type="range" id="distortion" min="0" max="100" value="0" class="pro-slider">
+                                    <span class="value">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapping Tab -->
+                    <div id="mapping-tab" class="tab-panel">
+                        <div class="control-section">
+                            <h3>Note to Sound Mapping</h3>
+                            <div class="mapping-grid">
+                                <select id="noteSelect" class="mapping-select">
+                                    <option value="49">Note 49 (C#3) - Track B</option>
+                                    <option value="62">Note 62 (D4) - Track T</option>
+                                    <option value="42">Note 42 (F#2)</option>
+                                    <option value="56">Note 56 (G#3)</option>
+                                </select>
+                                <select id="soundSelect" class="mapping-select">
+                                    <option value="kick">Kick</option>
+                                    <option value="snare">Snare</option>
+                                    <option value="hihat">Hi-Hat</option>
+                                    <option value="clap">Clap</option>
+                                    <option value="conga">Conga</option>
+                                    <option value="cowbell">Cowbell</option>
+                                    <option value="tamb">Tambourine</option>
+                                    <option value="synth">Synth</option>
+                                </select>
+                                <button id="assignBtn" class="action-btn">Assign</button>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3>Track Settings</h3>
+                            <div class="tracks-grid">
+                                <div class="track-setting" data-track="1">
+                                    <h4>Track 1 (R)</h4>
+                                    <button class="mute-btn" data-track="1">Mute</button>
+                                    <label>Volume</label>
+                                    <input type="range" class="track-volume" min="0" max="100" value="80">
+                                </div>
+                                <div class="track-setting" data-track="2">
+                                    <h4>Track 2 (B)</h4>
+                                    <button class="mute-btn" data-track="2">Mute</button>
+                                    <label>Volume</label>
+                                    <input type="range" class="track-volume" min="0" max="100" value="80">
+                                </div>
+                                <div class="track-setting" data-track="3">
+                                    <h4>Track 3 (I)</h4>
+                                    <button class="mute-btn" data-track="3">Mute</button>
+                                    <label>Volume</label>
+                                    <input type="range" class="track-volume" min="0" max="100" value="80">
+                                </div>
+                                <div class="track-setting" data-track="4">
+                                    <h4>Track 4 (T)</h4>
+                                    <button class="mute-btn" data-track="4">Mute</button>
+                                    <label>Volume</label>
+                                    <input type="range" class="track-volume" min="0" max="100" value="80">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sequencer Tab -->
+                    <div id="sequencer-tab" class="tab-panel">
+                        <div class="control-section">
+                            <h3>Pattern Sequencer</h3>
+                            <div class="sequencer-grid" id="sequencer">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                            <div class="sequencer-controls">
+                                <button id="playSequence" class="action-btn">Play</button>
+                                <button id="clearSequence" class="action-btn">Clear</button>
+                                <label>BPM</label>
+                                <input type="range" id="bpm" min="60" max="180" value="120" class="pro-slider">
+                                <span id="bpmValue">120</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar - Preset Manager -->
+        <div class="bottom-bar">
+            <div class="preset-section">
+                <button class="preset-btn">Init</button>
+                <button class="preset-btn">808 Kit</button>
+                <button class="preset-btn">Synthwave</button>
+                <button class="preset-btn">Ambient</button>
+                <button class="preset-btn">Techno</button>
+                <button class="preset-btn">Save</button>
+            </div>
+            <div class="info-section">
+                <span id="infoText">Ready</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="orbita-midi.js"></script>
+    <script src="orbita-pro.js"></script>
+</body>
+</html>
