@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ORBITA-80s Controller</title>
+    <link rel="stylesheet" href="retro-styles.css">
+</head>
+<body>
+    <div class="crt-effect">
+        <div class="scanlines"></div>
+        <div class="container">
+            <!-- Header -->
+            <header class="neon-header">
+                <div class="logo-grid">
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+                    <div class="grid-line"></div>
+                </div>
+                <h1 class="neon-text">ORBITA-80s</h1>
+                <div class="subtitle">RETRO MIDI CONTROLLER</div>
+            </header>
+
+            <!-- MIDI Connection -->
+            <div class="status-bar">
+                <div class="lcd-display">
+                    <span class="lcd-label">STATUS:</span>
+                    <span id="statusText" class="lcd-value">OFFLINE</span>
+                </div>
+                <button id="connectMidi" class="retro-btn neon-btn">CONNECT</button>
+            </div>
+
+            <!-- Motor Control -->
+            <div class="control-panel motor-panel">
+                <div class="panel-header">MOTOR CONTROL</div>
+                <div class="motor-controls">
+                    <button id="motorToggle" class="big-btn power-btn">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">POWER</span>
+                    </button>
+                    <div class="speed-control">
+                        <label class="retro-label">SPEED</label>
+                        <div class="led-meter">
+                            <div class="led" data-level="1"></div>
+                            <div class="led" data-level="2"></div>
+                            <div class="led" data-level="3"></div>
+                            <div class="led" data-level="4"></div>
+                            <div class="led" data-level="5"></div>
+                            <div class="led" data-level="6"></div>
+                            <div class="led" data-level="7"></div>
+                            <div class="led" data-level="8"></div>
+                        </div>
+                        <input type="range" id="motorSpeed" class="retro-slider" min="0" max="127" value="64">
+                        <div class="speed-value" id="motorSpeedValue">64</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Track Controls -->
+            <div class="control-panel tracks-panel">
+                <div class="panel-header">TRACK SEQUENCER</div>
+                <div class="tracks-grid">
+                    <div class="track-control" data-track="1">
+                        <div class="track-header">
+                            <span class="track-label">TRACK 1</span>
+                            <span class="track-key">[R]</span>
+                        </div>
+                        <button class="mute-btn" data-track="1">MUTE</button>
+                        <div class="mini-controls">
+                            <div class="control-row">
+                                <label>VEL</label>
+                                <input type="range" class="velocity mini-slider" min="0" max="127" value="100">
+                            </div>
+                            <div class="control-row">
+                                <label>LEN</label>
+                                <input type="range" class="note-length mini-slider" min="10" max="1000" value="250">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="track-control" data-track="2">
+                        <div class="track-header">
+                            <span class="track-label">TRACK 2</span>
+                            <span class="track-key">[B]</span>
+                        </div>
+                        <button class="mute-btn" data-track="2">MUTE</button>
+                        <div class="mini-controls">
+                            <div class="control-row">
+                                <label>VEL</label>
+                                <input type="range" class="velocity mini-slider" min="0" max="127" value="100">
+                            </div>
+                            <div class="control-row">
+                                <label>LEN</label>
+                                <input type="range" class="note-length mini-slider" min="10" max="1000" value="250">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="track-control" data-track="3">
+                        <div class="track-header">
+                            <span class="track-label">TRACK 3</span>
+                            <span class="track-key">[I]</span>
+                        </div>
+                        <button class="mute-btn" data-track="3">MUTE</button>
+                        <div class="mini-controls">
+                            <div class="control-row">
+                                <label>VEL</label>
+                                <input type="range" class="velocity mini-slider" min="0" max="127" value="100">
+                            </div>
+                            <div class="control-row">
+                                <label>LEN</label>
+                                <input type="range" class="note-length mini-slider" min="10" max="1000" value="250">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="track-control" data-track="4">
+                        <div class="track-header">
+                            <span class="track-label">TRACK 4</span>
+                            <span class="track-key">[T]</span>
+                        </div>
+                        <button class="mute-btn" data-track="4">MUTE</button>
+                        <div class="mini-controls">
+                            <div class="control-row">
+                                <label>VEL</label>
+                                <input type="range" class="velocity mini-slider" min="0" max="127" value="100">
+                            </div>
+                            <div class="control-row">
+                                <label>LEN</label>
+                                <input type="range" class="note-length mini-slider" min="10" max="1000" value="250">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Packs -->
+            <div class="control-panel samples-panel">
+                <div class="panel-header">SAMPLE BANK</div>
+                <div class="sample-packs">
+                    <button class="pack-btn" data-pack="retro-drums">
+                        <span class="pack-icon">🥁</span>
+                        <span>808 DRUMS</span>
+                    </button>
+                    <button class="pack-btn" data-pack="synth-leads">
+                        <span class="pack-icon">🎹</span>
+                        <span>SYNTH LEADS</span>
+                    </button>
+                    <button class="pack-btn" data-pack="percussion">
+                        <span class="pack-icon">🎵</span>
+                        <span>PERCUSSION</span>
+                    </button>
+                </div>
+                <div id="downloadStatus" class="download-status"></div>
+            </div>
+
+            <!-- Sample Pads -->
+            <div class="control-panel pads-panel">
+                <div class="panel-header">SAMPLE PADS</div>
+                <div class="sample-grid" id="samplePads">
+                    <!-- Pads will be generated dynamically -->
+                </div>
+            </div>
+
+            <!-- MIDI Monitor -->
+            <div class="control-panel monitor-panel">
+                <div class="panel-header">MIDI MONITOR</div>
+                <div id="midiMonitor" class="midi-monitor">
+                    <div class="monitor-line">READY...</div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="retro-footer">
+                <div class="footer-text">© 1985 ORBITA SYSTEMS</div>
+                <div class="version">v2.0 TURBO</div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+    <script src="orbita-midi.js"></script>
+    <script src="retro-app.js"></script>
+</body>
+</html>

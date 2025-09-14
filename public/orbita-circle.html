@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ORBITA Controller</title>
+    <link rel="stylesheet" href="orbita-circle.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>ORBITA</h1>
+            <div class="connection-status">
+                <span id="statusDot" class="status-dot"></span>
+                <span id="statusText">Disconnected</span>
+                <button id="connectBtn" class="connect-btn">Connect</button>
+            </div>
+        </header>
+
+        <!-- Circular Orbita Visualizer -->
+        <div class="orbita-container">
+            <div class="orbita-disc" id="orbitaDisc">
+                <!-- Track 4 - Outer -->
+                <div class="track track-4" data-track="4">
+                    <div class="track-label">T</div>
+                    <div class="magnet-indicator" id="track4-magnets"></div>
+                </div>
+                <!-- Track 3 -->
+                <div class="track track-3" data-track="3">
+                    <div class="track-label">I</div>
+                    <div class="magnet-indicator" id="track3-magnets"></div>
+                </div>
+                <!-- Track 2 -->
+                <div class="track track-2" data-track="2">
+                    <div class="track-label">B</div>
+                    <div class="magnet-indicator" id="track2-magnets"></div>
+                </div>
+                <!-- Track 1 - Inner -->
+                <div class="track track-1" data-track="1">
+                    <div class="track-label">R</div>
+                    <div class="magnet-indicator" id="track1-magnets"></div>
+                </div>
+                <!-- Center Motor Control -->
+                <div class="center-control">
+                    <button id="motorBtn" class="motor-btn">
+                        <span class="motor-icon">⚡</span>
+                        <span class="motor-text">MOTOR</span>
+                    </button>
+                    <div class="speed-display" id="speedDisplay">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <!-- Motor Speed -->
+            <div class="control-group">
+                <label>Motor Speed</label>
+                <input type="range" id="motorSpeed" min="0" max="127" value="64" class="speed-slider">
+            </div>
+
+            <!-- Track Mutes -->
+            <div class="track-controls">
+                <button class="track-mute-btn" data-track="1">Mute R</button>
+                <button class="track-mute-btn" data-track="2">Mute B</button>
+                <button class="track-mute-btn" data-track="3">Mute I</button>
+                <button class="track-mute-btn" data-track="4">Mute T</button>
+            </div>
+
+            <!-- Sample Loader -->
+            <div class="sample-loader">
+                <button id="testSound" class="sample-btn" style="background: #ff3333;">TEST SOUND</button>
+                <div id="loadStatus" class="load-status"></div>
+            </div>
+            
+            <!-- Sound Assignment -->
+            <div class="sound-assignment">
+                <h3>Change Sound for Note</h3>
+                <select id="noteSelect">
+                    <option value="49">Note 49 (C#3) - Track 2 (B)</option>
+                    <option value="62">Note 62 (D4) - Track 4 (T)</option>
+                    <option value="42">Note 42 (F#2) - Track 1</option>
+                    <option value="56">Note 56 (G#3) - Track 3</option>
+                    <option value="36">Note 36 (C2)</option>
+                    <option value="38">Note 38 (D2)</option>
+                    <option value="40">Note 40 (E2)</option>
+                    <option value="60">Note 60 (C4)</option>
+                </select>
+                <select id="soundSelect">
+                    <option value="kick">Kick</option>
+                    <option value="snare">Snare</option>
+                    <option value="hihat">Hi-Hat</option>
+                    <option value="clap">Clap</option>
+                    <option value="conga">Conga</option>
+                    <option value="cowbell">Cowbell</option>
+                    <option value="tamb">Tambourine</option>
+                </select>
+                <button id="assignSound" class="sample-btn">Assign</button>
+            </div>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="color-legend">
+            <h3>Magnet Colors → Sounds</h3>
+            <div class="color-map">
+                <div class="color-item">
+                    <span class="color-dot" style="background: #ff0000;"></span>
+                    <span class="sound-name" id="red-sound">Kick</span>
+                </div>
+                <div class="color-item">
+                    <span class="color-dot" style="background: #ff8800;"></span>
+                    <span class="sound-name" id="orange-sound">Snare</span>
+                </div>
+                <div class="color-item">
+                    <span class="color-dot" style="background: #ffff00;"></span>
+                    <span class="sound-name" id="yellow-sound">HiHat</span>
+                </div>
+                <div class="color-item">
+                    <span class="color-dot" style="background: #00ff00;"></span>
+                    <span class="sound-name" id="green-sound">Clap</span>
+                </div>
+                <div class="color-item">
+                    <span class="color-dot" style="background: #00ffff;"></span>
+                    <span class="sound-name" id="cyan-sound">Conga</span>
+                </div>
+                <div class="color-item">
+                    <span class="color-dot" style="background: #0088ff;"></span>
+                    <span class="sound-name" id="blue-sound">Cowbell</span>
+                </div>
+                <div class="color-item">
+                    <span class="color-dot" style="background: #8800ff;"></span>
+                    <span class="sound-name" id="purple-sound">Tamb</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+    <script src="orbita-midi.js"></script>
+    <script src="orbita-circle.js"></script>
+</body>
+</html>

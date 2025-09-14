@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbita MIDI Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Orbita MIDI Player</h1>
+            <p>Advanced MIDI Controller for Playtronica Orbita</p>
+        </header>
+
+        <!-- MIDI Connection Status -->
+        <div class="midi-status">
+            <div class="status-indicator" id="midiStatus">
+                <span class="status-dot"></span>
+                <span id="statusText">Disconnected</span>
+            </div>
+            <button id="connectMidi" class="btn btn-primary">Connect Orbita</button>
+        </div>
+
+        <!-- Orbita Controls Section -->
+        <div class="orbita-controls">
+            <h2>Orbita Controls</h2>
+            
+            <!-- Track Controls -->
+            <div class="tracks-container">
+                <div class="track" data-track="1">
+                    <h3>Track 1 (R)</h3>
+                    <button class="btn btn-track mute-btn" data-track="1">Mute</button>
+                    <div class="track-params">
+                        <label>
+                            Note Length: <input type="range" class="note-length" min="10" max="1000" value="250">
+                            <span class="note-length-value">250ms</span>
+                        </label>
+                        <label>
+                            Velocity: <input type="range" class="velocity" min="0" max="127" value="100">
+                            <span class="velocity-value">100</span>
+                        </label>
+                        <label>
+                            Probability: <input type="range" class="probability" min="0" max="100" value="100">
+                            <span class="probability-value">100%</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="track" data-track="2">
+                    <h3>Track 2 (B)</h3>
+                    <button class="btn btn-track mute-btn" data-track="2">Mute</button>
+                    <div class="track-params">
+                        <label>
+                            Note Length: <input type="range" class="note-length" min="10" max="1000" value="250">
+                            <span class="note-length-value">250ms</span>
+                        </label>
+                        <label>
+                            Velocity: <input type="range" class="velocity" min="0" max="127" value="100">
+                            <span class="velocity-value">100</span>
+                        </label>
+                        <label>
+                            Probability: <input type="range" class="probability" min="0" max="100" value="100">
+                            <span class="probability-value">100%</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="track" data-track="3">
+                    <h3>Track 3 (I)</h3>
+                    <button class="btn btn-track mute-btn" data-track="3">Mute</button>
+                    <div class="track-params">
+                        <label>
+                            Note Length: <input type="range" class="note-length" min="10" max="1000" value="250">
+                            <span class="note-length-value">250ms</span>
+                        </label>
+                        <label>
+                            Velocity: <input type="range" class="velocity" min="0" max="127" value="100">
+                            <span class="velocity-value">100</span>
+                        </label>
+                        <label>
+                            Probability: <input type="range" class="probability" min="0" max="100" value="100">
+                            <span class="probability-value">100%</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="track" data-track="4">
+                    <h3>Track 4 (T)</h3>
+                    <button class="btn btn-track mute-btn" data-track="4">Mute</button>
+                    <div class="track-params">
+                        <label>
+                            Note Length: <input type="range" class="note-length" min="10" max="1000" value="250">
+                            <span class="note-length-value">250ms</span>
+                        </label>
+                        <label>
+                            Velocity: <input type="range" class="velocity" min="0" max="127" value="100">
+                            <span class="velocity-value">100</span>
+                        </label>
+                        <label>
+                            Probability: <input type="range" class="probability" min="0" max="100" value="100">
+                            <span class="probability-value">100%</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motor Controls -->
+            <div class="motor-controls">
+                <h3>Motor Controls</h3>
+                <button id="motorToggle" class="btn btn-motor">Start Motor</button>
+                <label>
+                    Speed: <input type="range" id="motorSpeed" min="0" max="127" value="64">
+                    <span id="motorSpeedValue">64</span>
+                </label>
+            </div>
+
+            <!-- Looper Control -->
+            <div class="looper-control">
+                <h3>Looper (A Button)</h3>
+                <button id="looperBtn" class="btn btn-looper">Start Recording</button>
+                <div id="looperStatus">Ready</div>
+            </div>
+
+            <!-- MIDI Channel Selection -->
+            <div class="midi-channel">
+                <h3>MIDI Channel</h3>
+                <select id="midiChannel">
+                    <option value="1">Channel 1</option>
+                    <option value="2">Channel 2</option>
+                    <option value="3">Channel 3</option>
+                    <option value="4">Channel 4</option>
+                    <option value="5">Channel 5</option>
+                    <option value="6">Channel 6</option>
+                    <option value="7">Channel 7</option>
+                    <option value="8">Channel 8</option>
+                    <option value="9">Channel 9</option>
+                    <option value="10">Channel 10</option>
+                    <option value="11">Channel 11</option>
+                    <option value="12">Channel 12</option>
+                    <option value="13">Channel 13</option>
+                    <option value="14">Channel 14</option>
+                    <option value="15">Channel 15</option>
+                    <option value="16">Channel 16</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Color to Note Mapping -->
+        <div class="color-mapping">
+            <h2>Color to Note Mapping</h2>
+            <div class="color-grid">
+                <div class="color-item" data-color="red">
+                    <div class="color-box" style="background: #ff0000;"></div>
+                    <select class="note-select" data-color="red">
+                        <option value="60">C4</option>
+                        <option value="62">D4</option>
+                        <option value="64">E4</option>
+                        <option value="65">F4</option>
+                        <option value="67">G4</option>
+                        <option value="69">A4</option>
+                        <option value="71">B4</option>
+                    </select>
+                </div>
+                <div class="color-item" data-color="orange">
+                    <div class="color-box" style="background: #ff8800;"></div>
+                    <select class="note-select" data-color="orange">
+                        <option value="60">C4</option>
+                        <option value="62" selected>D4</option>
+                        <option value="64">E4</option>
+                        <option value="65">F4</option>
+                        <option value="67">G4</option>
+                        <option value="69">A4</option>
+                        <option value="71">B4</option>
+                    </select>
+                </div>
+                <div class="color-item" data-color="yellow">
+                    <div class="color-box" style="background: #ffff00;"></div>
+                    <select class="note-select" data-color="yellow">
+                        <option value="60">C4</option>
+                        <option value="62">D4</option>
+                        <option value="64" selected>E4</option>
+                        <option value="65">F4</option>
+                        <option value="67">G4</option>
+                        <option value="69">A4</option>
+                        <option value="71">B4</option>
+                    </select>
+                </div>
+                <div class="color-item" data-color="green">
+                    <div class="color-box" style="background: #00ff00;"></div>
+                    <select class="note-select" data-color="green">
+                        <option value="60">C4</option>
+                        <option value="62">D4</option>
+                        <option value="64">E4</option>
+                        <option value="65" selected>F4</option>
+                        <option value="67">G4</option>
+                        <option value="69">A4</option>
+                        <option value="71">B4</option>
+                    </select>
+                </div>
+                <div class="color-item" data-color="cyan">
+                    <div class="color-box" style="background: #00ffff;"></div>
+                    <select class="note-select" data-color="cyan">
+                        <option value="60">C4</option>
+                        <option value="62">D4</option>
+                        <option value="64">E4</option>
+                        <option value="65">F4</option>
+                        <option value="67" selected>G4</option>
+                        <option value="69">A4</option>
+                        <option value="71">B4</option>
+                    </select>
+                </div>
+                <div class="color-item" data-color="blue">
+                    <div class="color-box" style="background: #0088ff;"></div>
+                    <select class="note-select" data-color="blue">
+                        <option value="60">C4</option>
+                        <option value="62">D4</option>
+                        <option value="64">E4</option>
+                        <option value="65">F4</option>
+                        <option value="67">G4</option>
+                        <option value="69" selected>A4</option>
+                        <option value="71">B4</option>
+                    </select>
+                </div>
+                <div class="color-item" data-color="purple">
+                    <div class="color-box" style="background: #8800ff;"></div>
+                    <select class="note-select" data-color="purple">
+                        <option value="60">C4</option>
+                        <option value="62">D4</option>
+                        <option value="64">E4</option>
+                        <option value="65">F4</option>
+                        <option value="67">G4</option>
+                        <option value="69">A4</option>
+                        <option value="71" selected>B4</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Samples Section -->
+        <div class="audio-section">
+            <h2>Audio Samples</h2>
+            
+            <!-- Upload Sample -->
+            <div class="upload-section">
+                <h3>Upload Sample</h3>
+                <input type="file" id="sampleUpload" accept="audio/*">
+                <button id="uploadSampleBtn" class="btn btn-upload">Upload Sample</button>
+            </div>
+
+            <!-- Sample List -->
+            <div class="samples-list">
+                <h3>Available Samples</h3>
+                <div id="samplesList" class="file-list"></div>
+            </div>
+        </div>
+
+        <!-- Drum Beats Section -->
+        <div class="beats-section">
+            <h2>Drum Beats</h2>
+            
+            <!-- Download Beat -->
+            <div class="download-section">
+                <h3>Download Beat</h3>
+                <input type="text" id="beatUrl" placeholder="Enter beat URL">
+                <input type="text" id="beatName" placeholder="Beat name">
+                <button id="downloadBeatBtn" class="btn btn-download">Download Beat</button>
+            </div>
+
+            <!-- Upload Beat -->
+            <div class="upload-section">
+                <h3>Upload Beat</h3>
+                <input type="file" id="beatUpload" accept="audio/*">
+                <button id="uploadBeatBtn" class="btn btn-upload">Upload Beat</button>
+            </div>
+
+            <!-- Beat List -->
+            <div class="beats-list">
+                <h3>Available Beats</h3>
+                <div id="beatsList" class="file-list"></div>
+            </div>
+        </div>
+
+        <!-- MIDI Monitor -->
+        <div class="midi-monitor">
+            <h2>MIDI Monitor</h2>
+            <div id="midiLog" class="log-container"></div>
+            <button id="clearLog" class="btn btn-secondary">Clear Log</button>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-player">
+            <h2>Audio Player</h2>
+            <audio id="audioPlayer" controls></audio>
+            <div id="currentlyPlaying">No audio loaded</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+    <script src="orbita-midi.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
